@@ -9,7 +9,7 @@ import { Reveal } from "../Reveal";
 
 export function Hero() {
   return (
-    <section className="relative mx-3 mt-6 overflow-hidden rounded-[2rem] bg-gradient-hero text-on-dark md:mx-4 md:mt-10 md:rounded-[3rem]">
+    <section className="relative -mt-[76px] overflow-hidden rounded-b-[2rem] bg-gradient-hero pt-[76px] text-on-dark md:-mt-[84px] md:rounded-b-[3rem] md:pt-[84px]">
       <div className="bg-grid absolute inset-0" aria-hidden />
       <Rings className="-right-40 top-10 h-[640px] w-[640px] text-on-dark" />
       <div className="absolute -left-24 top-1/3 h-72 w-72 animate-float-slow rounded-full bg-brand opacity-40 blur-3xl" aria-hidden />
@@ -30,7 +30,7 @@ export function Hero() {
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Button asChild variant="hero" size="xl">
-              <Link to="/credit">
+              <Link to="/apply">
                 Қарз гирифтан
                 <ArrowRight className="transition-transform duration-300 group-hover/btn:translate-x-1" />
               </Link>

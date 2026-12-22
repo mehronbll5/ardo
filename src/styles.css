@@ -55,7 +55,6 @@
   --animate-float: float 7s ease-in-out infinite;
   --animate-float-slow: float 11s ease-in-out infinite;
   --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
-  --color-slider-bg: var(--slider-bg);
 }
 
 :root {
@@ -120,14 +119,6 @@
   --shadow-glow: 0 10px 30px -8px oklch(0.495 0.157 312.9 / 0.55);
   --text-shadow-photo: 0 2px 10px oklch(0 0 0 / 0.35);
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  /* Light lilac banner wash behind the slider */
-  --slider-bg: oklch(0.975 0.01 325.8);
-  /* Soft pastel sweep (warm lilac -> cool lilac), Eskhata-style banner card */
-  --gradient-slider:
-    radial-gradient(70% 90% at 0% 100%, oklch(0.93 0.035 350 / 0.9) 0%, transparent 60%),
-    radial-gradient(60% 80% at 100% 0%, oklch(0.9 0.045 290 / 0.9) 0%, transparent 65%),
-    linear-gradient(100deg, oklch(0.95 0.025 340) 0%, oklch(0.94 0.02 320) 50%, oklch(0.92 0.035 295) 100%);
-  --slide-duration: 4.5s;
 }
 
 @layer base {
@@ -280,73 +271,5 @@
     opacity: 1;
     transform: none;
     transition: none;
-  }
-}
-
-/* ---------- Home banner slider ---------- */
-@keyframes slider-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-@keyframes slider-rise {
-  from { opacity: 0; transform: translateY(28px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes slider-zoom {
-  from { opacity: 0; transform: scale(0.88) translateY(24px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes slider-pop {
-  from { opacity: 0; transform: scale(0.4); }
-  to { opacity: 1; transform: scale(1); }
-}
-@keyframes slider-sway {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-10px) rotate(1.2deg); }
-}
-@keyframes slider-progress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
-/* Each animated piece reads its start offset from --d */
-@utility slider-fade {
-  animation: slider-fade 600ms var(--ease-out-soft) both;
-}
-@utility slider-rise {
-  animation: slider-rise 800ms var(--ease-out-soft) both;
-  animation-delay: var(--d, 0ms);
-}
-@utility slider-zoom {
-  animation: slider-zoom 1000ms var(--ease-out-soft) both;
-  animation-delay: var(--d, 0ms);
-}
-@utility slider-pop {
-  animation: slider-pop 800ms var(--ease-out-soft) both;
-  animation-delay: var(--d, 0ms);
-}
-@utility slider-sway {
-  animation: slider-sway 6s ease-in-out infinite;
-  animation-delay: calc(1000ms + var(--d, 0ms));
-}
-@utility slider-float-slow {
-  animation: float 11s ease-in-out infinite;
-  animation-delay: calc(1000ms + var(--d, 0ms));
-}
-@utility slider-progress {
-  transform-origin: left;
-  animation: slider-progress var(--slide-duration) linear both;
-  [data-paused="true"] & {
-    animation-play-state: paused;
-  }
-}
-@utility bg-gradient-slider {
-  background: var(--gradient-slider);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .slider-fade, .slider-rise, .slider-zoom, .slider-pop,
-  .slider-sway, .slider-float-slow, .slider-progress {
-    animation: none;
   }
 }

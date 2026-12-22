@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import {
   ArrowUpRight,
   Building2,
+  Calculator,
   ChevronDown,
   FileBarChart2,
   FileText,
@@ -28,6 +29,7 @@ const icons: Record<string, LucideIcon> = {
   "/reports": FileBarChart2,
   "/vacancies": Megaphone,
   "/credit": HandCoins,
+  "/calculator": Calculator,
   "/deposits": PiggyBank,
   "/transfer": Globe2,
   [tariffsPdf]: FileText,
@@ -171,7 +173,7 @@ export function SiteHeader() {
         </button>
 
         <Button asChild variant="gradient" className="hidden sm:inline-flex">
-          <Link to="/credit">
+          <Link to="/apply">
             Қарз гирифтан
             <ArrowUpRight className="transition-transform duration-300 group-hover/btn:rotate-45" />
           </Link>
@@ -210,7 +212,7 @@ export function SiteHeader() {
             </nav>
             <div className="mt-3 grid gap-3 border-t border-border pt-4">
               <Button asChild variant="gradient" size="lg" className="w-full">
-                <Link to="/credit" onClick={() => setOpen(false)}>
+                <Link to="/apply" onClick={() => setOpen(false)}>
                   Қарз гирифтан <ArrowUpRight />
                 </Link>
               </Button>
