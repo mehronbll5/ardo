@@ -32,6 +32,10 @@ import postMasoleh from "@/assets/ardo/post-masoleh.jpg";
 import partnerVarzin from "@/assets/ardo/partner-varzin.png";
 import partnerViolet from "@/assets/ardo/partner-violet.png";
 import partnerAkram from "@/assets/ardo/partner-akram.jpg";
+import mobPhones from "@/assets/ardo/mob-phones.png";
+import slideDeposits from "@/assets/ardo/slide-1.png";
+import appApple from "@/assets/ardo/app-apple.png";
+import appGoogle from "@/assets/ardo/app-google.png";
 
 export const contacts = {
   address: "ш. Душанбе, куч. Малика Собирова 35",
@@ -408,6 +412,63 @@ export const advantages = [
     text: "Мо ҳар як муштариро мешиносем ва ба ӯ дар расидан ба ҳадафҳои худ кумак мекунем.",
   },
 ];
+
+/* Homepage banner slider (copied from the ardocapital.tj main slider) */
+export type HeroSlide =
+  | { id: "mobile"; kind: "phones"; title: string; subtitle: string; image: string; stores: { label: string; href: string; image: string }[] }
+  | { id: "deposits"; kind: "coins"; title: string; subtitle: string; image: string; to: "/deposits"; cta: string }
+  | { id: "credit"; kind: "circles"; title: string; subtitle: string; circles: { image: string; x: number; y: number; size: number }[]; to: "/credit"; cta: string };
+
+export const heroSlides: HeroSlide[] = [
+  {
+    id: "mobile",
+    kind: "phones",
+    title: "Бонки мобилӣ",
+    subtitle: "Содда ва дастрас",
+    image: mobPhones,
+    stores: [
+      { label: "App Store", href: social.appStore, image: appApple },
+      { label: "Google Play", href: social.googlePlay, image: appGoogle },
+    ],
+  },
+  {
+    id: "deposits",
+    kind: "coins",
+    title: "Пасандозҳо",
+    subtitle: "Барои шахсони воқеӣ ва ҳуқуқӣ",
+    image: slideDeposits,
+    to: "/deposits",
+    cta: "Муфассал",
+  },
+  {
+    id: "credit",
+    kind: "circles",
+    title: "Қарзҳо",
+    subtitle: "Барои шахсони воқеӣ ва ҳуқуқӣ",
+    to: "/credit",
+    cta: "Муфассал",
+    // x / y = centre in % of the picture area, size = diameter in % of its height
+    circles: [
+      { image: crTahsil, x: 10, y: 20, size: 30 },
+      { image: crSohtmon, x: 30, y: 38, size: 34 },
+      { image: crMebel, x: 52, y: 16, size: 28 },
+      { image: crOila, x: 80, y: 24, size: 44 },
+      { image: crKhonadon, x: 61, y: 50, size: 27 },
+      { image: crDehqon, x: 16, y: 78, size: 33 },
+      { image: crLegal, x: 41, y: 80, size: 37 },
+      { image: crFarzand, x: 71, y: 82, size: 31 },
+      { image: crIstemoli, x: 91, y: 70, size: 36 },
+    ],
+  },
+];
+
+export const heroSliderLabels = {
+  region: "Пешниҳодҳои асосӣ",
+  prev: "Слайди қаблӣ",
+  next: "Слайди навбатӣ",
+  goTo: (n: number) => `Ба слайди ${n} гузаштан`,
+  slide: (n: number, total: number) => `${n} аз ${total}`,
+};
 
 /* Calculator. Rates come from the pages above; `null` = not published, the client types it in. */
 export const loanProducts: { title: string; rate: number | null; maxMonths: number }[] = credits.map((c) => ({
