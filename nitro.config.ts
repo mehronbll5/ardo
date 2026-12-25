@@ -9,6 +9,12 @@ export default defineConfig({
       ratelimits: [
         { name: "AI_RATE_LIMITER", namespace_id: "1001", simple: { limit: 10, period: 60 } },
       ],
+      previews: {
+        ai: { binding: "AI" },
+        ratelimits: [
+          { name: "AI_RATE_LIMITER", namespace_id: "1002", simple: { limit: 10, period: 60 } },
+        ],
+      },
     },
   },
 });
