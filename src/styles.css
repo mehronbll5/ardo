@@ -350,3 +350,110 @@
     animation: none;
   }
 }
+
+/* ---------- Ardo AI assistant ---------- */
+.ardo-ai-root {
+  position: fixed;
+  z-index: 70;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  font-family: var(--font-sans);
+}
+
+.ardo-ai-launcher {
+  position: relative;
+  display: inline-flex;
+  min-height: 3.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 1.25rem;
+  background: var(--gradient-primary);
+  color: white;
+  box-shadow: 0 12px 32px -10px oklch(0.329 0.165 311.8 / 0.7);
+  cursor: pointer;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+.ardo-ai-launcher:hover { transform: translateY(-2px); box-shadow: var(--shadow-glow); }
+.ardo-ai-launcher-label { font-size: 0.9rem; font-weight: 800; letter-spacing: 0.01em; }
+.ardo-ai-launcher-pulse {
+  position: absolute;
+  inset: -5px;
+  border: 1px solid var(--primary);
+  border-radius: inherit;
+  opacity: 0;
+  animation: ardo-ai-pulse 2.8s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes ardo-ai-pulse {
+  0% { transform: scale(0.96); opacity: 0.45; }
+  75%, 100% { transform: scale(1.13); opacity: 0; }
+}
+
+.ardo-ai-panel {
+  position: absolute;
+  right: 0;
+  bottom: 5rem;
+  display: flex;
+  width: min(410px, calc(100vw - 2rem));
+  height: min(650px, calc(100dvh - 8rem));
+  min-height: 390px;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  background: var(--color-background);
+  box-shadow: 0 24px 80px -24px oklch(0.2 0.08 310 / 0.42);
+  animation: ardo-ai-enter 220ms var(--ease-out-soft) both;
+}
+@keyframes ardo-ai-enter {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.ardo-ai-header {
+  display: flex;
+  min-height: 4.6rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 0.9rem 0.75rem 1rem;
+  background: var(--gradient-deep);
+  color: white;
+}
+.ardo-ai-avatar, .ardo-ai-small-avatar, .ardo-ai-small-user {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 0.9rem;
+  background: oklch(1 0 0 / 0.16);
+  color: white;
+}
+.ardo-ai-avatar { width: 2.65rem; height: 2.65rem; border: 1px solid oklch(1 0 0 / 0.2); }
+.ardo-ai-language { display: flex; gap: 1px; border-radius: 999px; padding: 2px; background: oklch(1 0 0 / 0.13); }
+.ardo-ai-language button { border: 0; border-radius: 999px; padding: 0.32rem 0.38rem; background: transparent; color: oklch(1 0 0 / 0.76); font-size: 0.62rem; font-weight: 800; cursor: pointer; }
+.ardo-ai-language button[aria-pressed="true"] { background: white; color: var(--primary); }
+.ardo-ai-icon-button { display: grid; width: 2rem; height: 2rem; place-items: center; border: 0; border-radius: 999px; background: transparent; color: white; cursor: pointer; }
+.ardo-ai-icon-button:hover { background: oklch(1 0 0 / 0.16); }
+.ardo-ai-messages { display: flex; min-height: 0; flex: 1; flex-direction: column; gap: 0.9rem; overflow-y: auto; padding: 1rem; overscroll-behavior: contain; }
+.ardo-ai-suggestion { width: 100%; border: 1px solid var(--color-border); border-radius: 0.9rem; padding: 0.7rem 0.85rem; background: var(--color-card); color: var(--color-foreground); text-align: left; font-size: 0.78rem; font-weight: 700; line-height: 1.4; cursor: pointer; transition: border-color 180ms ease, background 180ms ease; }
+.ardo-ai-suggestion:hover { border-color: var(--primary); background: var(--brand-soft); }
+.ardo-ai-message-row { display: flex; align-items: flex-end; gap: 0.45rem; }
+.ardo-ai-small-avatar, .ardo-ai-small-user { width: 1.75rem; height: 1.75rem; border-radius: 0.65rem; background: var(--brand-soft); color: var(--primary); }
+.ardo-ai-small-user { background: var(--brand-tint); }
+.ardo-ai-bubble { max-width: 84%; border-radius: 1.1rem; padding: 0.72rem 0.85rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.82rem; line-height: 1.55; }
+.ardo-ai-user-bubble { border-bottom-right-radius: 0.35rem; background: var(--gradient-primary); color: white; }
+.ardo-ai-assistant-bubble { border: 1px solid var(--color-border); border-bottom-left-radius: 0.35rem; background: var(--color-card); color: var(--color-foreground); }
+.ardo-ai-footer { border-top: 1px solid var(--color-border); padding: 0.8rem 0.9rem 0.75rem; background: var(--color-background); }
+.ardo-ai-footer textarea { min-height: 2.75rem; }
+
+@media (max-width: 480px) {
+  .ardo-ai-root { right: max(0.75rem, env(safe-area-inset-right)); bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+  .ardo-ai-launcher { min-height: 3.35rem; padding-inline: 1rem; }
+  .ardo-ai-panel { position: fixed; right: 0.5rem; bottom: calc(4.8rem + env(safe-area-inset-bottom)); width: calc(100vw - 1rem); height: min(680px, calc(100dvh - 6.5rem)); min-height: 340px; border-radius: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ardo-ai-launcher-pulse { animation: none; }
+  .ardo-ai-panel { animation: none; }
+}
