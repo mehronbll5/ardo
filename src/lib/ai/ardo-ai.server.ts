@@ -58,7 +58,7 @@ export const askArdoAi = createServerFn({ method: "POST" })
 
       const answer = extractArdoAiText(response);
       if (!answer) throw new Error("The AI model returned an empty response.");
-      return { ok: true as const, answer };
+      return { ok: true as const, answer: answer.replace(/\*\*/g, "") };
     } catch (error) {
       console.error(
         "Ardo AI request failed",
