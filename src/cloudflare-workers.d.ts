@@ -14,5 +14,8 @@ declare module "cloudflare:workers" {
 
   export const env: {
     AI: ArdoWorkersAiBinding;
+    AI_RATE_LIMITER: {
+      limit(options: { key: string }): Promise<{ success: boolean }>;
+    };
   };
 }

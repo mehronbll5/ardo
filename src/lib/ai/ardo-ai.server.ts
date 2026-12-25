@@ -1,7 +1,9 @@
 import { createServerFn } from "@tanstack/react-start";
+import { getRequestHeader } from "@tanstack/react-start/server";
 import { env } from "cloudflare:workers";
 
 import { ARDO_AI_KNOWLEDGE } from "./ai-knowledge";
+import { isWithinRateLimit } from "./ai-rate-limit";
 import { extractArdoAiText, parseArdoAiInput } from "./ai-validation";
 
 const MODEL = "@cf/zai-org/glm-4.7-flash";
@@ -34,6 +36,15 @@ export const askArdoAi = createServerFn({ method: "POST" })
   .validator((input: unknown) => parseArdoAiInput(input))
   .handler(async ({ data }) => {
     try {
+      const clientIp = getRequestHeader("cf-connecting-ip");
+      if (!(await isWithinRateLimit(env.AI_RATE_LIMITER, clientIp))) {
+        return {
+          ok: false as const,
+          answer:
+            "Дархостҳо аз ҳад зиёданд. Лутфан пас аз як дақиқа такрор кунед. / Слишком много запросов. Повторите через минуту. / Too many requests. Please try again in a minute.",
+        };
+      }
+
       const response = await env.AI.run(MODEL, {
         messages: [
           { role: "system", content: SYSTEM_PROMPT },
