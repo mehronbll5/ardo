@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { ArdoAiWidget } from "@/components/ai/ArdoAiWidget";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -136,6 +137,7 @@ function RootComponent() {
         </main>
         <SiteFooter />
       </div>
+      <ArdoAiWidget />
     </QueryClientProvider>
   );
 }

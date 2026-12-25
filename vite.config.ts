@@ -15,4 +15,12 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    build: {
+      rolldownOptions: {
+        // Built into the Cloudflare Workers runtime, not bundled.
+        external: ["cloudflare:workers"],
+      },
+    },
+  },
 });

@@ -39,7 +39,7 @@ import appGoogle from "@/assets/ardo/app-google.png";
 
 export const contacts = {
   address: "ш. Душанбе, куч. Малика Собирова 35",
-  footerAddress: "ш. Душанбе, к. Умед 676",
+  footerAddress: "ш. Душанбе, куч. Малика Собирова 35",
   phone1: "+(992) 44 600 21 21",
   phone1Href: "tel:+992446002121",
   phone2: "+(992) 44 600 85 85",
